@@ -1,0 +1,49 @@
+# =============================================================================
+# PeerShare
+# Project Owner: Suyash Singh
+# ============================================================================
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.installed.cfg
+
+# --- Virtual environments ---
+.venv/
+venv/
+env/
+
+# --- Testing / coverage ---
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.ruff_cache/
+
+# --- Environment / secrets ---
+.env
+.env.*
+!.env.example
+
+# --- Application runtime data ---
+data/
+data-peer/
+*.aes
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+
+# --- Misc tool caches ---
+.qodo/
+tempCodeRunnerFile.py
+
+# © Suyash Singh

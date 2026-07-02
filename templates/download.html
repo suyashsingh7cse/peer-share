@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Download — PeerShare{% endblock %}
+{% block content %}
+<section class="form-section">
+  <div class="wrap wrap-narrow">
+    <h1>Retrieve a file</h1>
+    <p class="section-lede">Enter the file hash you received and the matching encryption key.</p>
+
+    {% if message %}
+      <div class="alert {% if 'success' in message.lower() %}alert-success{% else %}alert-error{% endif %}" role="status">
+        {{ message }}
+      </div>
+    {% endif %}
+
+    <form class="card form-card" method="post" action="{{ url_for('peershare.retrieve_file') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+      <div class="field">
+        <label for="file_hash">File hash</label>
+        <input id="file_hash" type="text" name="file_hash" placeholder="e.g. 6f1ed002ab5595859014ebf0951522d9…" required maxlength="256">
+      </div>
+
+      <div class="field">
+        <label for="file_key">Decryption key</label>
+        <input id="file_key" type="password" name="file_key" placeholder="The passphrase used to encrypt this file" required minlength="6">
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block" id="submit-btn">
+        <span class="btn-label">Retrieve & Decrypt</span>
+        <span class="spinner" hidden></span>
+      </button>
+    </form>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  initSubmitSpinner(document.querySelector('.form-card'), document.getElementById('submit-btn'));
+</script>
+{% endblock %}

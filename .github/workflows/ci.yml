@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Lint with ruff
+        run: ruff check src tests run.py
+
+      - name: Run test suite
+        run: pytest --cov=src/peershare --cov-report=term-missing
+
+      - name: Verify the app boots
+        run: |
+          python -c "
+          import sys
+          sys.path.insert(0, 'src')
+          from peershare.app import create_app
+          from peershare.config import TestingConfig
+          app = create_app(TestingConfig)
+          assert app is not None
+          print('App factory OK')
+          "

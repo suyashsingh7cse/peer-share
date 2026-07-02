@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}PeerShare — Decentralised File Sharing{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow">Peer-to-peer &middot; Encrypted &middot; Blockchain-logged</span>
+      <h1>Enhancing Peer-to-Peer Networks</h1>
+      <p class="lede">
+        PeerShare lets you share files across a decentralised network of nodes.
+        Every file is encrypted client-side before it ever leaves your machine,
+        stored via content-addressed storage, and every transfer is recorded
+        on a lightweight proof-of-work ledger shared across the network.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="{{ url_for('peershare.upload_page') }}">Share a file</a>
+        <a class="btn btn-ghost" href="{{ url_for('peershare.download_page') }}">Retrieve a file</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <img src="{{ url_for('static', filename='img/hero-img.png') }}" alt="" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">01</div>
+        <h3>Encrypt</h3>
+        <p>Your file is encrypted with AES-256 using a passphrase only you and the recipient know.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">02</div>
+        <h3>Distribute</h3>
+        <p>The encrypted blob is pushed to content-addressed storage and referenced by its hash — no central file server.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">03</div>
+        <h3>Record</h3>
+        <p>The transfer (sender, receiver, file hash) is committed to a proof-of-work ledger, replicated across every node.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">04</div>
+        <h3>Retrieve</h3>
+        <p>Anyone with the hash and the passphrase can fetch and decrypt the file from any participating node.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap cta-inner">
+    <div>
+      <h2>See the network in action</h2>
+      <p>Inspect every node and every block on the shared ledger in real time.</p>
+    </div>
+    <a class="btn btn-primary" href="{{ url_for('peershare.connect_blockchain') }}">View the network</a>
+  </div>
+</section>
+{% endblock %}

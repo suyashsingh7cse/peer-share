@@ -1,0 +1,33 @@
+services:
+  coordinator:
+    build: .
+    ports:
+      - "5111:5111"
+    environment:
+      SECRET_KEY: ${SECRET_KEY:-dev-only-change-me}
+      NODE_MODE: coordinator
+      PORT: "5111"
+      PUBLIC_URL: http://coordinator:5111
+      STORAGE_BACKEND: local
+    volumes:
+      - coordinator-data:/app/data
+
+  peer:
+    build: .
+    ports:
+      - "5113:5113"
+    environment:
+      SECRET_KEY: ${SECRET_KEY:-dev-only-change-me}
+      NODE_MODE: peer
+      PORT: "5113"
+      PUBLIC_URL: http://peer:5113
+      COORDINATOR_URL: http://coordinator:5111
+      STORAGE_BACKEND: local
+    volumes:
+      - peer-data:/app/data
+    depends_on:
+      - coordinator
+
+volumes:
+  coordinator-data:
+  peer-data:

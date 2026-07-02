@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Upload — PeerShare{% endblock %}
+{% block content %}
+<section class="form-section">
+  <div class="wrap wrap-narrow">
+    <h1>Share a file</h1>
+    <p class="section-lede">Choose a file, set an encryption key, and it will be encrypted, distributed, and logged on the network.</p>
+
+    {% if message %}
+      <div class="alert {% if file_hash %}alert-success{% else %}alert-error{% endif %}" role="status">
+        {{ message }}
+      </div>
+    {% endif %}
+
+    <form class="card form-card" method="post" action="{{ url_for('peershare.add_file') }}" enctype="multipart/form-data">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+      <div class="field">
+        <label for="sender_name">Sender</label>
+        <input id="sender_name" type="text" name="sender_name" placeholder="Your name" required maxlength="80">
+      </div>
+
+      <div class="field">
+        <label for="receiver_name">Receiver</label>
+        <input id="receiver_name" type="text" name="receiver_name" placeholder="Recipient's name" required maxlength="80">
+      </div>
+
+      <div class="field">
+        <label for="file_key">Encryption key</label>
+        <input id="file_key" type="password" name="file_key" placeholder="A passphrase only you and the recipient know" required minlength="6">
+        <span class="field-hint">Share this key with the recipient through a separate, secure channel — never alongside the file hash.</span>
+      </div>
+
+      <div class="field">
+        <label for="file-input">File</label>
+        <div class="dropzone" id="dropzone">
+          <input id="file-input" type="file" name="file" required accept=".txt,.pdf,.png,.jpg,.jpeg,.gif">
+          <div class="dropzone-copy">
+            <span class="dropzone-title" id="dropzone-filename">Drag & drop a file, or click to browse</span>
+            <span class="dropzone-hint">txt, pdf, png, jpg, jpeg, gif &middot; up to 16 MB</span>
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block" id="submit-btn">
+        <span class="btn-label">Encrypt & Share</span>
+        <span class="spinner" hidden></span>
+      </button>
+    </form>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  initDropzone(document.getElementById('dropzone'), document.getElementById('file-input'), document.getElementById('dropzone-filename'));
+  initSubmitSpinner(document.querySelector('.form-card'), document.getElementById('submit-btn'));
+</script>
+{% endblock %}

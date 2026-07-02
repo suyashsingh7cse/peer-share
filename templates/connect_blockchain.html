@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Network — PeerShare{% endblock %}
+{% block content %}
+<section class="form-section">
+  <div class="wrap">
+    <div class="network-header">
+      <div>
+        <h1>Network ledger</h1>
+        <p class="section-lede">Every transfer recorded on the shared, proof-of-work-secured chain.</p>
+      </div>
+      <div class="network-stats">
+        <div class="stat-card">
+          <span class="stat-value">{{ nodes }}</span>
+          <span class="stat-label">Known nodes</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value">{{ chain|length }}</span>
+          <span class="stat-label">Blocks</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value">{{ node_mode }}</span>
+          <span class="stat-label">This node's role</span>
+        </div>
+      </div>
+    </div>
+
+    {% if node_mode == 'peer' %}
+      <div class="network-actions">
+        {% if connected %}
+          <span class="badge badge-success">Connected to coordinator</span>
+          <a class="btn btn-ghost" href="{{ url_for('peershare.disconnect_blockchain') }}">Disconnect</a>
+        {% else %}
+          <span class="badge badge-error">Not connected</span>
+          <a class="btn btn-primary" href="{{ url_for('peershare.connect_blockchain') }}">Connect</a>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div class="card table-card">
+      <table class="chain-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Timestamp</th>
+            <th>Sender</th>
+            <th>Receiver</th>
+            <th>File hash</th>
+            <th>Proof</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for block in chain|reverse %}
+          <tr>
+            <td>{{ block.index }}</td>
+            <td>{{ block.timestamp }}</td>
+            <td>{{ block.sender }}</td>
+            <td>{{ block.receiver }}</td>
+            <td class="mono truncate" title="{{ block.file_hash }}">{{ block.file_hash }}</td>
+            <td class="mono">{{ block.proof }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}
