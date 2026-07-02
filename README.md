@@ -16,6 +16,7 @@ full test suite, CI, and a modern responsive UI.
 
 ![status](https://img.shields.io/badge/status-active-brightgreen)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
+![Flask](https://img.shields.io/badge/Flask-3.x-black)
 ![license](https://img.shields.io/badge/license-MIT-informational)
 
 ---
@@ -205,7 +206,10 @@ for the full list. Key variables:
 4. **Inspect the network** — `/connect_blockchain` shows every node and
    every block on the shared ledger.
 
+
 ## Testing
+
+PeerShare includes automated unit and integration tests covering core application functionality.
 
 ```bash
 pip install -r requirements-dev.txt
@@ -213,10 +217,14 @@ pytest --cov=src/peershare --cov-report=term-missing
 ruff check src tests run.py
 ```
 
-33 tests cover the blockchain (genesis/append/tamper-detection/consensus),
-crypto round-trip and wrong-key handling, storage backend behavior, upload
-validation (including spoofed-extension rejection), and full HTTP
-upload → chain → download integration flows.
+The automated test suite currently includes **33 tests** covering:
+
+- Blockchain creation, proof-of-work, consensus, and tamper detection
+- AES encryption/decryption workflows and wrong-key handling
+- Local and IPFS storage backend functionality
+- Peer-to-peer file retrieval and synchronization
+- Upload validation, including spoofed file detection
+- End-to-end HTTP upload, encryption, download, and decryption workflows
 
 ## Deployment
 
@@ -226,7 +234,6 @@ TLS. A ready-to-use [`Dockerfile`](Dockerfile) and
 [`docker-compose.yml`](docker-compose.yml) (coordinator + peer) are
 included.
 
-## Screenshots
 ## Screenshots
 
 ### 🏠 Home
@@ -317,9 +324,9 @@ Released under the [MIT License](LICENSE).
 
 **Suyash Singh**
 
-This project was originally developed as my Final Year B.Tech project titled **"Enhancing Peer-to-Peer Networks: The Future of Decentralised File Sharing"** at Galgotias University.
+This project was originally developed as my B.Tech Final Year Project, titled **"Enhancing Peer-to-Peer Networks: The Future of Decentralised File Sharing,"** at **Galgotias University**.
 
-It has since been extensively redesigned and modernized into a production-quality, open-source portfolio project with improved architecture, security, testing, documentation, and deployment support.
+It has since been significantly redesigned and evolved into a production-quality, open-source portfolio project featuring a modular architecture, configurable Local/IPFS storage, enhanced security, comprehensive testing, improved documentation, and deployment support.
 
-- GitHub: https://github.com/suyashsingh7cse
-- LinkedIn: https://www.linkedin.com/in/suyash-020a321a8/
+**GitHub:** [suyashsingh7cse](https://github.com/suyashsingh7cse)  
+**LinkedIn:** [Suyash Singh](https://www.linkedin.com/in/suyash-020a321a8/)
